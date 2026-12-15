@@ -159,10 +159,11 @@
   /* ---------- assistant chat ---------- */
   function navHref(part, fb) { var l = document.querySelector('nav.main a[href*="' + part + '"], footer a[href*="' + part + '"]'); return l ? l.getAttribute("href") : fb; }
   var Q = navHref("quote", PFX + "/quote/"), PR = navHref("products", PFX + "/products/"), KI = navHref("corporate-gifts", PFX + "/corporate-gifts/");
+  var EM = C.email || "hello@example.com", ML = '<a href="mailto:' + EM + '">' + EM + '</a>';
   var KB = {
     en: { hello: "Hi! I can answer quick questions about prices, minimum orders, delivery and design. What would you like to know?",
       chips: ["Prices", "Minimum order", "Delivery time", "Design help", "Gift kits", "Talk to a person"],
-      fallback: 'Good question. The team will answer it personally: <a href="' + Q + '">send a request</a> and we reply within 24 hours.',
+      fallback: 'I don\'t have an answer to that one. Please email us at ' + ML + ' and the team will reply within 24 hours. You can also <a href="' + Q + '">send a request</a> here.',
       topics: [
         [["price", "cost", "how much", "€", "eur", "cheap", "budget"], 'Prices depend on the product, quantity and logo method. <a href="' + Q + '">Send a request</a> and you get an exact price and a free mockup within 24 hours.'],
         [["minimum", "min", "moq", "how many", "small order", "quantity"], 'Minimums depend on the product: from 25 embroidered caps, 50 towels or pins, 100 wristbands. Each product shows its minimum on the <a href="' + PR + '">products page</a>.'],
@@ -171,12 +172,12 @@
         [["kit", "gift", "box", "set", "christmas", "welcome"], 'We put together gift kits: corporate gift sets, promo packs and welcome kits. Every item can be swapped. <a href="' + KI + '">See the kits</a>.'],
         [["custom", "vat", "tax", "import"], "Shipping, customs and import are handled by us and included in your quote."],
         [["country", "europe", "world", "where", "international", "usa", "uk", "spain", "germany", "poland", "cyprus", "greece", "italy", "france", "uae"], "We deliver to businesses anywhere in the world."],
-        [["person", "human", "manager", "contact", "call", "phone", "email", "talk"], 'The fastest way to reach the team is the <a href="' + Q + '">quote form</a>. We reply within 24 hours.'],
+        [["person", "human", "manager", "contact", "call", "phone", "email", "talk"], 'Email the team at ' + ML + ' or use the <a href="' + Q + '">quote form</a>. We reply within 24 hours.'],
         [["product", "what do you", "catalog", "cap", "cup", "towel", "tote", "pin", "keyring", "lanyard"], 'Caps, cups, tote bags, towels, pins, keyrings, lanyards, wristbands and more. See all on the <a href="' + PR + '">products page</a>, or ask us about anything else.']
       ] },
     ru: { hello: "Привет! Отвечу на быстрые вопросы о ценах, минимальном заказе, доставке и дизайне. Что вас интересует?",
       chips: ["Цены", "Минимальный заказ", "Сроки доставки", "Помощь с дизайном", "Наборы", "Связаться с менеджером"],
-      fallback: 'Хороший вопрос. Команда ответит лично: <a href="' + Q + '">оставьте запрос</a>, и мы ответим в течение 24 часов.',
+      fallback: 'На этот вопрос у меня нет ответа. Напишите нам на ' + ML + ', и команда ответит в течение 24 часов. Или <a href="' + Q + '">оставьте запрос</a> на сайте.',
       topics: [
         [["цен", "стоим", "сколько стоит", "€", "евро", "дешев", "бюджет", "прайс"], 'Цена зависит от товара, тиража и способа нанесения. <a href="' + Q + '">Оставьте запрос</a> и получите точную цену и бесплатный макет в течение 24 часов.'],
         [["миним", "тираж", "сколько штук", "мало", "количеств"], 'Минимум зависит от товара: от 25 кепок, 50 полотенец или значков, 100 браслетов. Он указан у каждого товара на <a href="' + PR + '">странице товаров</a>.'],
@@ -185,12 +186,12 @@
         [["набор", "подар", "бокс", "коробк", "новый год", "рождеств", "welcome"], 'Собираем подарочные наборы: корпоративные, промо и welcome. Любой товар можно заменить. <a href="' + KI + '">Посмотреть наборы</a>.'],
         [["тамож", "ндс", "налог", "импорт"], "Доставку, таможню и импорт берём на себя, всё включено в предложение."],
         [["стран", "европ", "мир", "сша", "англ", "оаэ", "куда", "испан", "герман", "польш", "кипр", "грец", "итал", "франц"], "Доставляем компаниям в любую страну мира."],
-        [["менеджер", "человек", "связ", "звон", "телефон", "почт", "email"], 'Быстрее всего связаться с командой через <a href="' + Q + '">форму запроса</a>. Ответим в течение 24 часов.'],
+        [["менеджер", "человек", "связ", "звон", "телефон", "почт", "email"], 'Напишите команде на ' + ML + ' или через <a href="' + Q + '">форму запроса</a>. Ответим в течение 24 часов.'],
         [["товар", "что вы", "каталог", "кепк", "стакан", "полотен", "шоппер", "значк", "брелок", "ланъярд"], 'Кепки, стаканы, шопперы, полотенца, значки, брелоки, ланъярды, браслеты и другое. Всё на <a href="' + PR + '">странице товаров</a>, или спросите о чём-то ещё.']
       ] },
     uk: { hello: "Привіт! Відповім на швидкі питання про ціни, мінімальне замовлення, доставку й дизайн. Що вас цікавить?",
       chips: ["Ціни", "Мінімальне замовлення", "Терміни доставки", "Допомога з дизайном", "Набори", "Звʼязатися з менеджером"],
-      fallback: 'Гарне питання. Команда відповість особисто: <a href="' + Q + '">залиште запит</a>, і ми відповімо протягом 24 годин.',
+      fallback: 'На це питання в мене немає відповіді. Напишіть нам на ' + ML + ', і команда відповість протягом 24 годин. Або <a href="' + Q + '">залиште запит</a> на сайті.',
       topics: [
         [["цін", "варт", "скільки кошт", "€", "євро", "дешев", "бюджет", "прайс"], 'Ціна залежить від товару, тиражу та способу нанесення. <a href="' + Q + '">Залиште запит</a> і отримайте точну ціну й безкоштовний макет протягом 24 годин.'],
         [["мінім", "тираж", "скільки штук", "мало", "кількіст"], 'Мінімум залежить від товару: від 25 кепок, 50 рушників чи значків, 100 браслетів. Його вказано біля кожного товару на <a href="' + PR + '">сторінці товарів</a>.'],
@@ -199,7 +200,7 @@
         [["набір", "набор", "подар", "бокс", "коробк", "новий рік", "різдв", "welcome"], 'Збираємо подарункові набори: корпоративні, промо й welcome. Будь-який товар можна замінити. <a href="' + KI + '">Переглянути набори</a>.'],
         [["мит", "пдв", "податк", "імпорт"], "Доставку, митницю й імпорт беремо на себе, усе включено в пропозицію."],
         [["країн", "європ", "світ", "сша", "англ", "оае", "куди", "іспан", "німеч", "польщ", "кіпр", "грец", "італ", "франц"], "Доставляємо компаніям у будь-яку країну світу."],
-        [["менеджер", "людин", "звʼяз", "зв'яз", "дзвін", "телефон", "пошт", "email"], 'Найшвидше звʼязатися з командою через <a href="' + Q + '">форму запиту</a>. Відповімо протягом 24 годин.'],
+        [["менеджер", "людин", "звʼяз", "зв'яз", "дзвін", "телефон", "пошт", "email"], 'Напишіть команді на ' + ML + ' або через <a href="' + Q + '">форму запиту</a>. Відповімо протягом 24 годин.'],
         [["товар", "що ви", "каталог", "кепк", "стакан", "рушник", "шопер", "значк", "брелок", "ланʼярд"], 'Кепки, стакани, шопери, рушники, значки, брелоки, ланʼярди, браслети та інше. Усе на <a href="' + PR + '">сторінці товарів</a>, або запитайте про щось інше.']
       ] }
   }[LANG];

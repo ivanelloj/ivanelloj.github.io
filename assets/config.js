@@ -3,6 +3,10 @@
   Leave a value empty ("") to switch that feature off.
 */
 window.MB_CONFIG = {
+  // Contact email. The chat assistant gives it out when it cannot answer a question.
+  // EXAMPLE ADDRESS: replace with your real one before launch.
+  email: "hello@example.com",
+
   // Google Apps Script web app URL that saves quote requests to your Google Sheet
   // (see apps-script/README section in the main README). Looks like:
   // https://script.google.com/macros/s/XXXXXXXX/exec
