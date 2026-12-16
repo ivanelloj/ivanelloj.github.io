@@ -383,3 +383,29 @@ body.chat-on .chat-fab{opacity:0;pointer-events:none}
 .msg-acts .act:hover{background:var(--ink);color:#fff}
 .msg-acts .act-main{background:var(--accent);border-color:var(--accent);color:#fff}
 .msg-acts .act-main:hover{background:#c41d1d;border-color:#c41d1d}
+
+/* ===== phone optimisation (Dec 2026) ===== */
+@media (max-width:640px){
+  /* hero info boxes: one clear row each instead of 3 squeezed columns */
+  .hero .facts{display:flex;flex-direction:column;gap:8px;margin-top:24px;max-width:360px;margin-left:auto;margin-right:auto}
+  .hero .facts div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;border-radius:12px}
+  .hero .facts b{font-size:18px;white-space:nowrap}
+  .hero .facts span{font-size:13.5px;line-height:1.3;text-align:right;color:var(--ink-2,#3a3a40)}
+  /* bigger tap targets for text links */
+  .link-arrow{display:inline-block;padding:10px 0 4px}
+  /* quote form: kits and products as tappable tiles in 2 columns */
+  .qform .choices{grid-template-columns:1fr 1fr;gap:8px}
+  .qform .choice{align-items:center;gap:8px;min-height:48px;padding:8px 10px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:14px;line-height:1.25}
+  .qform .choice input{margin:0;width:20px;height:20px}
+  .qform .choice:has(input:checked){border-color:var(--accent);background:#fff5f5}
+  /* product cards: shorter so the long list scrolls faster */
+  .pimg{padding:9%}
+  .pbody{padding:10px 12px 12px;gap:5px}
+  .pbody .add{min-height:42px;padding:9px 8px}
+  /* keep the floating hero items clear of the screen edges */
+  .hero .fl.f2{right:2px}.hero .fl.f4{right:6px;bottom:18px}
+  /* keep the page end clear of the sticky quote button */
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+}
+@media (max-width:330px){.qform .choices{grid-template-columns:1fr}}
+@media (max-width:360px){.hero .facts span{font-size:12.5px}.qform .choice{font-size:13px;padding:8px}}
