@@ -402,3 +402,6 @@ body.chat-on .chat-fab{opacity:0;pointer-events:none}
 }
 @media (max-width:330px){.qform .choices{grid-template-columns:1fr}}
 @media (max-width:360px){.qform .choice{font-size:13px;padding:8px}}
+/* kit images: keep tall items (bottles) in proportion */
+.kimg img{width:auto!important;height:auto;max-width:46%;max-height:74%}
+.hero .fl.f4{width:clamp(70px,7.6vw,118px)}
