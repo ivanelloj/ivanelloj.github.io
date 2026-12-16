@@ -160,60 +160,125 @@
   function navHref(part, fb) { var l = document.querySelector('nav.main a[href*="' + part + '"], footer a[href*="' + part + '"]'); return l ? l.getAttribute("href") : fb; }
   var Q = navHref("quote", PFX + "/quote/"), PR = navHref("products", PFX + "/products/"), KI = navHref("corporate-gifts", PFX + "/corporate-gifts/");
   var EM = C.email || "hello@example.com", ML = '<a href="mailto:' + EM + '">' + EM + '</a>';
+  /* Each topic: [keywords, answer, buttons]. Buttons: "mail" | "quote" | "products" | "kits". */
   var KB = {
-    en: { hello: "Hi! I can answer quick questions about prices, minimum orders, delivery and design. What would you like to know?",
+    en: { hello: "Hi! I'm the Merchbridge assistant. I can tell you about our products, prices, minimum orders, delivery and design. What would you like to know?",
       chips: ["Prices", "Minimum order", "Delivery time", "Design help", "Gift kits", "Talk to a person"],
-      fallback: 'I don\'t have an answer to that one. Please email us at ' + ML + ' and the team will reply within 24 hours. You can also <a href="' + Q + '">send a request</a> here.',
+      fallback: "Good question. Our team can answer it by email, usually within 24 hours.",
+      btn: { mail: "Email us", quote: "Get a quote", products: "See products", kits: "See gift kits" },
+      mailSubject: "Question from the website",
       topics: [
-        [["price", "cost", "how much", "€", "eur", "cheap", "budget"], 'Prices depend on the product, quantity and logo method. <a href="' + Q + '">Send a request</a> and you get an exact price and a free mockup within 24 hours.'],
-        [["minimum", "min", "moq", "how many", "small order", "quantity"], 'Minimums depend on the product: from 25 embroidered caps, 50 towels or pins, 100 wristbands. Each product shows its minimum on the <a href="' + PR + '">products page</a>.'],
-        [["deliver", "shipping", "ship", "how long", "time", "when", "weeks", "days", "fast", "urgent"], "Up to 3 weeks after you approve the order. It ships directly from the factory in China to your address anywhere in the world."],
-        [["design", "logo", "mockup", "file", "artwork", "vector"], "We prepare a free mockup before production. A vector logo (AI, SVG, PDF) is best, but a good PNG works too. No logo file? We help with the design."],
-        [["kit", "gift", "box", "set", "christmas", "welcome"], 'We put together gift kits: corporate gift sets, promo packs and welcome kits. Every item can be swapped. <a href="' + KI + '">See the kits</a>.'],
-        [["custom", "vat", "tax", "import"], "Shipping, customs and import are handled by us and included in your quote."],
-        [["country", "europe", "world", "where", "international", "usa", "uk", "spain", "germany", "poland", "cyprus", "greece", "italy", "france", "uae"], "We deliver to businesses anywhere in the world."],
-        [["person", "human", "manager", "contact", "call", "phone", "email", "talk"], 'Email the team at ' + ML + ' or use the <a href="' + Q + '">quote form</a>. We reply within 24 hours.'],
-        [["product", "what do you", "catalog", "cap", "cup", "towel", "tote", "pin", "keyring", "lanyard"], 'Caps, cups, tote bags, towels, pins, keyrings, lanyards, wristbands and more. See all on the <a href="' + PR + '">products page</a>, or ask us about anything else.']
+        [["price", "cost", "how much", "€", "eur", "cheap", "budget", "quote", "offer"], "Prices depend on the product, the quantity and the logo method. Send a request and you get an exact price and a free mockup within 24 hours.", ["quote", "mail"]],
+        [["minimum", "min ", "moq", "how many", "small order", "quantity", "pieces", "units"], "Minimums depend on the product: from 25 embroidered caps, 50 towels or pins, 100 wristbands. Each product shows its minimum on the products page.", ["products", "quote"]],
+        [["deliver", "shipping", "ship", "how long", "time", "when", "weeks", "days", "fast", "urgent", "deadline"], "Up to 3 weeks after you approve the order. It ships directly from the factory to your address anywhere in the world.", ["quote"]],
+        [["design", "logo", "mockup", "file", "artwork", "vector", "png", "pdf"], "We prepare a free mockup before production. A vector logo (AI, SVG, PDF) is best, but a good PNG works too. No logo file? We help with the design.", ["quote"]],
+        [["kit", "gift", "box", "set", "christmas", "new year", "welcome", "onboarding"], "We put together gift kits: corporate gift sets, promo packs and welcome kits. Every item can be swapped.", ["kits", "quote"]],
+        [["customs", "vat", "tax", "import", "duty", "duties"], "Shipping and import are arranged by us. The team confirms the exact costs for your country in the quote.", ["quote", "mail"]],
+        [["country", "europe", "world", "where do you", "international", "usa", "uk", "spain", "germany", "poland", "cyprus", "greece", "italy", "france", "uae", "abroad", "canada", "australia", "ship to", "deliver to", "send to", "shipping to", "delivery to"], "We deliver to businesses anywhere in the world.", ["quote"]],
+        [["person", "human", "manager", "contact", "call", "phone", "email", "e-mail", "mail", "talk", "reach"], "You can write to the team at " + EM + ". We reply within 24 hours.", ["mail", "quote"]],
+        [["product", "what do you", "what can", "catalog", "catalogue", "range", "items", "sell", "offer"], "Caps and hats, cups, bottles, tote bags, T-shirts, hoodies, towels, umbrellas, keyrings, lanyards, pins, stickers and more, all with your logo.", ["products", "quote"]],
+        [["cap", "hat", "beanie", "bucket"], "Caps, bucket hats and beanies with an embroidered or printed logo. Embroidered caps start from 25 pieces.", ["products", "quote"]],
+        [["cup", "mug", "tumbler", "bottle", "drink"], "Branded cups, light-up tumblers, mugs and drinking bottles, including collapsible ones.", ["products", "quote"]],
+        [["shirt", "t shirt", "tshirt", "tee", "hoodie", "sweat", "cloth", "apparel", "socks", "bandana"], "T-shirts, sweatshirts, hoodies, socks and bandanas with your print or embroidery.", ["products", "quote"]],
+        [["bag", "tote", "backpack", "belt bag"], "Tote bags and belt bags with your logo.", ["products", "quote"]],
+        [["sample", "test", "prototype"], "Samples depend on the product. Our team can answer this by email and tell you what is possible for your order.", ["mail"]],
+        [["pay", "payment", "invoice", "card", "transfer", "deposit", "prepay"], "Payment terms are agreed for each order. Our team can answer this by email.", ["mail", "quote"]],
+        [["print", "embroider", "engrav", "method", "technique", "colour", "color", "pantone"], "The logo method depends on the product: embroidery for caps and textiles, printing for cups and bags, engraving for metal. We suggest the best option in your free mockup.", ["quote"]],
+        [["quality", "return", "refund", "defect", "guarantee", "warranty"], "You approve a mockup before production starts. For quality and returns, our team can answer by email.", ["mail"]],
+        [["who are you", "about", "company", "based", "located", "office"], "Merchbridge makes branded merch for businesses and delivers it worldwide. For anything about the company, write to us.", ["mail", "products"]],
+        [["event", "festival", "conference", "fair", "expo", "giveaway"], "Merch for events and conferences works well: lanyards, wristbands, bags, cups and more. Tell us your date and we check the timing.", ["quote", "products"]],
+        [["custom", "special", "can you make", "can you produce", "own design", "unique", "something else", "not on the list", "other product"], "We can produce many other items with your logo or to your own design. Our team can answer by email whether your idea is possible and what it costs.", ["mail", "quote"]],
+        [["hello", "hi ", "hey", "good morning", "good afternoon"], "Hi! Ask me anything about our products, prices or delivery, or pick a topic below.", []],
+        [["thank", "thanks", "great", "perfect"], "You're welcome! If you need anything else, just ask.", ["quote"]]
       ] },
-    ru: { hello: "Привет! Отвечу на быстрые вопросы о ценах, минимальном заказе, доставке и дизайне. Что вас интересует?",
+    ru: { hello: "Привет! Я ассистент Merchbridge. Расскажу о товарах, ценах, минимальном заказе, доставке и дизайне. Что вас интересует?",
       chips: ["Цены", "Минимальный заказ", "Сроки доставки", "Помощь с дизайном", "Наборы", "Связаться с менеджером"],
-      fallback: 'На этот вопрос у меня нет ответа. Напишите нам на ' + ML + ', и команда ответит в течение 24 часов. Или <a href="' + Q + '">оставьте запрос</a> на сайте.',
+      fallback: "Хороший вопрос. Наша команда может ответить на него по почте, обычно в течение 24 часов.",
+      btn: { mail: "Написать на почту", quote: "Получить цену", products: "Смотреть товары", kits: "Смотреть наборы" },
+      mailSubject: "Вопрос с сайта",
       topics: [
-        [["цен", "стоим", "сколько стоит", "€", "евро", "дешев", "бюджет", "прайс"], 'Цена зависит от товара, тиража и способа нанесения. <a href="' + Q + '">Оставьте запрос</a> и получите точную цену и бесплатный макет в течение 24 часов.'],
-        [["миним", "тираж", "сколько штук", "мало", "количеств"], 'Минимум зависит от товара: от 25 кепок, 50 полотенец или значков, 100 браслетов. Он указан у каждого товара на <a href="' + PR + '">странице товаров</a>.'],
-        [["достав", "срок", "сколько ждать", "когда", "недел", "дней", "быстр", "срочн"], "До 3 недель после утверждения заказа. Товар едет напрямую с фабрики в Китае на ваш адрес в любой стране мира."],
-        [["дизайн", "логотип", "лого", "макет", "файл", "вектор"], "Перед производством мы делаем бесплатный макет. Лучше логотип в векторе (AI, SVG, PDF), но подойдёт и хороший PNG. Нет файла? Поможем с дизайном."],
-        [["набор", "подар", "бокс", "коробк", "новый год", "рождеств", "welcome"], 'Собираем подарочные наборы: корпоративные, промо и welcome. Любой товар можно заменить. <a href="' + KI + '">Посмотреть наборы</a>.'],
-        [["тамож", "ндс", "налог", "импорт"], "Доставку, таможню и импорт берём на себя, всё включено в предложение."],
-        [["стран", "европ", "мир", "сша", "англ", "оаэ", "куда", "испан", "герман", "польш", "кипр", "грец", "итал", "франц"], "Доставляем компаниям в любую страну мира."],
-        [["менеджер", "человек", "связ", "звон", "телефон", "почт", "email"], 'Напишите команде на ' + ML + ' или через <a href="' + Q + '">форму запроса</a>. Ответим в течение 24 часов.'],
-        [["товар", "что вы", "каталог", "кепк", "стакан", "полотен", "шоппер", "значк", "брелок", "ланъярд"], 'Кепки, стаканы, шопперы, полотенца, значки, брелоки, ланъярды, браслеты и другое. Всё на <a href="' + PR + '">странице товаров</a>, или спросите о чём-то ещё.']
+        [["цен", "стоим", "сколько стоит", "€", "евро", "дешев", "бюджет", "прайс", "предложен"], "Цена зависит от товара, тиража и способа нанесения. Оставьте запрос и получите точную цену и бесплатный макет в течение 24 часов.", ["quote", "mail"]],
+        [["миним", "тираж", "сколько штук", "мало", "количеств", "штук"], "Минимум зависит от товара: от 25 кепок, 50 полотенец или значков, 100 браслетов. Он указан у каждого товара на странице товаров.", ["products", "quote"]],
+        [["достав", "срок", "сколько ждать", "когда", "недел", "дней", "быстр", "срочн", "дедлайн"], "До 3 недель после утверждения заказа. Товар едет напрямую с фабрики на ваш адрес в любой стране мира.", ["quote"]],
+        [["дизайн", "логотип", "лого", "макет", "файл", "вектор"], "Перед производством мы делаем бесплатный макет. Лучше логотип в векторе (AI, SVG, PDF), но подойдёт и хороший PNG. Нет файла? Поможем с дизайном.", ["quote"]],
+        [["набор", "подар", "бокс", "коробк", "новый год", "рождеств", "welcome"], "Собираем подарочные наборы: корпоративные, промо и welcome. Любой товар можно заменить.", ["kits", "quote"]],
+        [["тамож", "ндс", "налог", "импорт", "пошлин"], "Доставку и импорт организуем мы. Точные расходы для вашей страны команда укажет в предложении.", ["quote", "mail"]],
+        [["стран", "европ", "мир", "сша", "англ", "оаэ", "куда", "испан", "герман", "польш", "кипр", "грец", "итал", "франц", "заграниц", "канад", "доставляете в", "доставка в", "отправ"], "Доставляем компаниям в любую страну мира.", ["quote"]],
+        [["менеджер", "человек", "связ", "звон", "телефон", "почт", "email", "напис"], "Напишите команде на " + EM + ". Ответим в течение 24 часов.", ["mail", "quote"]],
+        [["товар", "что вы", "что есть", "каталог", "ассортимент", "продаете", "продаёте"], "Кепки и панамы, стаканы, бутылки, шопперы, футболки, худи, полотенца, зонты, брелоки, ланъярды, значки, наклейки и другое, всё с вашим логотипом.", ["products", "quote"]],
+        [["кепк", "панам", "шапк", "бейсболк"], "Кепки, панамы и шапки с вышитым или напечатанным логотипом. Кепки с вышивкой от 25 штук.", ["products", "quote"]],
+        [["стакан", "кружк", "чашк", "бутыл", "термос"], "Стаканы с логотипом, светящиеся стаканы, кружки и бутылки для воды, в том числе складные.", ["products", "quote"]],
+        [["футбол", "худи", "свитшот", "одежд", "носк", "бандан"], "Футболки, свитшоты, худи, носки и банданы с вашим принтом или вышивкой.", ["products", "quote"]],
+        [["сумк", "шоппер", "рюкзак"], "Шопперы и поясные сумки с вашим логотипом.", ["products", "quote"]],
+        [["образ", "пробн", "тестов"], "Образцы зависят от товара. Наша команда может ответить по почте и подскажет, что возможно для вашего заказа.", ["mail"]],
+        [["оплат", "плат", "счет", "счёт", "карт", "перевод", "предоплат"], "Условия оплаты согласуем под каждый заказ. Наша команда может ответить на это по почте.", ["mail", "quote"]],
+        [["печат", "вышив", "гравир", "нанесен", "метод", "цвет", "пантон"], "Способ нанесения зависит от товара: вышивка для кепок и текстиля, печать для стаканов и сумок, гравировка для металла. Лучший вариант покажем в бесплатном макете.", ["quote"]],
+        [["качеств", "возврат", "брак", "гаранти"], "Перед производством вы утверждаете макет. По качеству и возвратам наша команда ответит по почте.", ["mail"]],
+        [["кто вы", "о вас", "компани", "где вы", "офис"], "Merchbridge делает брендированный мерч для компаний и доставляет по всему миру. По вопросам о компании напишите нам.", ["mail", "products"]],
+        [["мероприят", "фестивал", "конференц", "выставк", "раздат"], "Мерч для мероприятий и конференций: ланъярды, браслеты, сумки, стаканы и другое. Напишите дату, и мы проверим сроки.", ["quote", "products"]],
+        [["индивидуал", "свой товар", "свой дизайн", "можете сделать", "сделать ли", "делаете ли", "вы делаете", "другой товар", "нет в списке", "особ"], "Мы можем произвести и другие товары с вашим логотипом или по вашему дизайну. Наша команда ответит по почте, возможно ли это и сколько стоит.", ["mail", "quote"]],
+        [["привет", "здравств", "добрый"], "Привет! Спрашивайте о товарах, ценах или доставке, или выберите тему ниже.", []],
+        [["спасиб", "отлично", "супер"], "Пожалуйста! Если будут ещё вопросы, пишите.", ["quote"]]
       ] },
-    uk: { hello: "Привіт! Відповім на швидкі питання про ціни, мінімальне замовлення, доставку й дизайн. Що вас цікавить?",
+    uk: { hello: "Привіт! Я асистент Merchbridge. Розповім про товари, ціни, мінімальне замовлення, доставку й дизайн. Що вас цікавить?",
       chips: ["Ціни", "Мінімальне замовлення", "Терміни доставки", "Допомога з дизайном", "Набори", "Звʼязатися з менеджером"],
-      fallback: 'На це питання в мене немає відповіді. Напишіть нам на ' + ML + ', і команда відповість протягом 24 годин. Або <a href="' + Q + '">залиште запит</a> на сайті.',
+      fallback: "Гарне питання. Наша команда може відповісти на нього поштою, зазвичай протягом 24 годин.",
+      btn: { mail: "Написати на пошту", quote: "Отримати ціну", products: "Дивитися товари", kits: "Дивитися набори" },
+      mailSubject: "Питання з сайту",
       topics: [
-        [["цін", "варт", "скільки кошт", "€", "євро", "дешев", "бюджет", "прайс"], 'Ціна залежить від товару, тиражу та способу нанесення. <a href="' + Q + '">Залиште запит</a> і отримайте точну ціну й безкоштовний макет протягом 24 годин.'],
-        [["мінім", "тираж", "скільки штук", "мало", "кількіст"], 'Мінімум залежить від товару: від 25 кепок, 50 рушників чи значків, 100 браслетів. Його вказано біля кожного товару на <a href="' + PR + '">сторінці товарів</a>.'],
-        [["достав", "термін", "скільки чекати", "коли", "тиж", "днів", "швидк", "терміново"], "До 3 тижнів після затвердження замовлення. Товар їде напряму з фабрики в Китаї на вашу адресу в будь-якій країні світу."],
-        [["дизайн", "логотип", "лого", "макет", "файл", "вектор"], "Перед виробництвом ми робимо безкоштовний макет. Найкраще логотип у векторі (AI, SVG, PDF), але підійде й гарний PNG. Немає файлу? Допоможемо з дизайном."],
-        [["набір", "набор", "подар", "бокс", "коробк", "новий рік", "різдв", "welcome"], 'Збираємо подарункові набори: корпоративні, промо й welcome. Будь-який товар можна замінити. <a href="' + KI + '">Переглянути набори</a>.'],
-        [["мит", "пдв", "податк", "імпорт"], "Доставку, митницю й імпорт беремо на себе, усе включено в пропозицію."],
-        [["країн", "європ", "світ", "сша", "англ", "оае", "куди", "іспан", "німеч", "польщ", "кіпр", "грец", "італ", "франц"], "Доставляємо компаніям у будь-яку країну світу."],
-        [["менеджер", "людин", "звʼяз", "зв'яз", "дзвін", "телефон", "пошт", "email"], 'Напишіть команді на ' + ML + ' або через <a href="' + Q + '">форму запиту</a>. Відповімо протягом 24 годин.'],
-        [["товар", "що ви", "каталог", "кепк", "стакан", "рушник", "шопер", "значк", "брелок", "ланʼярд"], 'Кепки, стакани, шопери, рушники, значки, брелоки, ланʼярди, браслети та інше. Усе на <a href="' + PR + '">сторінці товарів</a>, або запитайте про щось інше.']
+        [["цін", "варт", "скільки кошт", "€", "євро", "дешев", "бюджет", "прайс", "пропозиц"], "Ціна залежить від товару, тиражу та способу нанесення. Залиште запит і отримайте точну ціну й безкоштовний макет протягом 24 годин.", ["quote", "mail"]],
+        [["мінім", "тираж", "скільки штук", "мало", "кількіст", "штук"], "Мінімум залежить від товару: від 25 кепок, 50 рушників чи значків, 100 браслетів. Його вказано біля кожного товару на сторінці товарів.", ["products", "quote"]],
+        [["достав", "термін", "скільки чекати", "коли", "тиж", "днів", "швидк", "терміново", "дедлайн"], "До 3 тижнів після затвердження замовлення. Товар їде напряму з фабрики на вашу адресу в будь-якій країні світу.", ["quote"]],
+        [["дизайн", "логотип", "лого", "макет", "файл", "вектор"], "Перед виробництвом ми робимо безкоштовний макет. Найкраще логотип у векторі (AI, SVG, PDF), але підійде й гарний PNG. Немає файлу? Допоможемо з дизайном.", ["quote"]],
+        [["набір", "набор", "подар", "бокс", "коробк", "новий рік", "різдв", "welcome"], "Збираємо подарункові набори: корпоративні, промо й welcome. Будь-який товар можна замінити.", ["kits", "quote"]],
+        [["мит", "пдв", "податк", "імпорт"], "Доставку й імпорт організовуємо ми. Точні витрати для вашої країни команда вкаже в пропозиції.", ["quote", "mail"]],
+        [["країн", "європ", "світ", "сша", "англ", "оае", "куди", "іспан", "німеч", "польщ", "кіпр", "грец", "італ", "франц", "кордон", "канад", "доставляєте в", "доставка в", "відправ"], "Доставляємо компаніям у будь-яку країну світу.", ["quote"]],
+        [["менеджер", "людин", "звʼяз", "зв'яз", "дзвін", "телефон", "пошт", "email", "напис"], "Напишіть команді на " + EM + ". Відповімо протягом 24 годин.", ["mail", "quote"]],
+        [["товар", "що ви", "що є", "каталог", "асортимент", "продаєте"], "Кепки й панами, стакани, пляшки, шопери, футболки, худі, рушники, парасолі, брелоки, ланʼярди, значки, наліпки та інше, усе з вашим логотипом.", ["products", "quote"]],
+        [["кепк", "панам", "шапк", "бейсболк"], "Кепки, панами й шапки з вишитим або надрукованим логотипом. Кепки з вишивкою від 25 штук.", ["products", "quote"]],
+        [["стакан", "кружк", "чашк", "пляш", "термос"], "Стакани з логотипом, стакани з підсвіткою, кружки й пляшки для води, зокрема складні.", ["products", "quote"]],
+        [["футбол", "худі", "світшот", "одяг", "шкарпет", "бандан"], "Футболки, світшоти, худі, шкарпетки й бандани з вашим принтом або вишивкою.", ["products", "quote"]],
+        [["сумк", "шопер", "рюкзак"], "Шопери й поясні сумки з вашим логотипом.", ["products", "quote"]],
+        [["зраз", "пробн", "тестов"], "Зразки залежать від товару. Наша команда може відповісти поштою й підкаже, що можливо для вашого замовлення.", ["mail"]],
+        [["оплат", "плат", "рахун", "карт", "переказ", "передоплат"], "Умови оплати погоджуємо під кожне замовлення. Наша команда може відповісти на це поштою.", ["mail", "quote"]],
+        [["друк", "вишив", "гравір", "нанесен", "метод", "колір", "кольор", "пантон"], "Спосіб нанесення залежить від товару: вишивка для кепок і текстилю, друк для стаканів і сумок, гравіювання для металу. Найкращий варіант покажемо в безкоштовному макеті.", ["quote"]],
+        [["якіст", "поверн", "брак", "гаранті"], "Перед виробництвом ви затверджуєте макет. Щодо якості й повернень наша команда відповість поштою.", ["mail"]],
+        [["хто ви", "про вас", "компані", "де ви", "офіс"], "Merchbridge робить брендований мерч для компаній і доставляє по всьому світу. З питань про компанію напишіть нам.", ["mail", "products"]],
+        [["захід", "заход", "фестивал", "конференц", "виставк", "роздат"], "Мерч для заходів і конференцій: ланʼярди, браслети, сумки, стакани та інше. Напишіть дату, і ми перевіримо терміни.", ["quote", "products"]],
+        [["індивідуал", "свій товар", "свій дизайн", "можете зробити", "чи робите", "ви робите", "інший товар", "немає в списку", "особлив"], "Ми можемо виготовити й інші товари з вашим логотипом або за вашим дизайном. Наша команда відповість поштою, чи це можливо і скільки коштує.", ["mail", "quote"]],
+        [["привіт", "вітаю", "добр"], "Привіт! Питайте про товари, ціни чи доставку, або оберіть тему нижче.", []],
+        [["дякую", "чудово", "супер"], "Будь ласка! Якщо будуть ще питання, пишіть.", ["quote"]]
       ] }
   }[LANG];
   var CHIP_TOPIC = [0, 1, 2, 3, 4, 7];
   var chat = document.getElementById("chat"), fab = document.querySelector(".chat-fab");
   var log = chat && chat.querySelector(".chat-log"), chips = chat && chat.querySelector(".chat-chips"), started = false;
   function add(who, html) { var d = document.createElement("div"); d.className = "msg " + who; if (who === "me") d.textContent = html; else d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function buttons(list, question) {
+    if (!list || !list.length) return "";
+    var href = { quote: Q, products: PR, kits: KI,
+      mail: "mailto:" + EM + "?subject=" + encodeURIComponent(KB.mailSubject) + (question ? "&body=" + encodeURIComponent(question + "\n\n") : "") };
+    return '<div class="msg-acts">' + list.map(function (k) {
+      return '<a class="' + (k === list[0] ? "act act-main" : "act") + '" href="' + esc(href[k]) + '">' + (k === "mail" ? "✉ " : "") + KB.btn[k] + (k === "mail" ? '<small>' + esc(EM) + "</small>" : "") + "</a>";
+    }).join("") + "</div>";
+  }
+  function match(q) {
+    q = " " + q.toLowerCase().replace(/[?!.,;:()"«»\/]/g, " ").replace(/-/g, " ") + " ";
+    var best = -1, score = 0;
+    for (var i = 0; i < KB.topics.length; i++) {
+      var s = 0; KB.topics[i][0].forEach(function (k) { var kk = k.trim(); if (q.indexOf(/^[\wа-яёіїєґʼ']/i.test(kk) ? " " + kk : kk) > -1) s += kk.length; });
+      if (s > score) { score = s; best = i; }
+    }
+    return best;
+  }
   function answer(text, topic) {
-    var q = text.toLowerCase(), best = topic != null ? KB.topics[topic][1] : null;
-    if (best == null) for (var i = 0; i < KB.topics.length && best == null; i++) for (var j = 0; j < KB.topics[i][0].length; j++) if (q.indexOf(KB.topics[i][0][j]) > -1) { best = KB.topics[i][1]; break; }
+    var i = topic != null ? topic : match(text), html;
+    if (i > -1) html = esc(KB.topics[i][1]) + buttons(KB.topics[i][2], null);
+    else html = esc(KB.fallback) + buttons(["mail", "quote"], topic == null ? text : null);
     var t = add("bot typing", "…");
-    setTimeout(function () { t.classList.remove("typing"); t.innerHTML = best || KB.fallback; log.scrollTop = log.scrollHeight; }, 550);
-    track("chat_question", {});
+    setTimeout(function () { t.classList.remove("typing"); t.innerHTML = html; log.scrollTop = log.scrollHeight; }, 550);
+    track("chat_question", { answered: i > -1 });
   }
   function openChat() {
     if (!chat) return;
