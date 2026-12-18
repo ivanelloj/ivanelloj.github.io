@@ -434,3 +434,7 @@ body.chat-on .chat-fab{opacity:0;pointer-events:none}
   .hero .fl.f4{width:84px;right:20px;top:auto;bottom:16px}
 }
 @media (max-width:380px){.facts b{font-size:15px}.facts div{padding:9px 8px}}
+@media (max-width:760px){
+  .chat-fab{bottom:calc(30vh + env(safe-area-inset-bottom));right:14px}
+  .mcta{right:12px}
+}
