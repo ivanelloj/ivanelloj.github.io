@@ -422,3 +422,6 @@ body.chat-on .chat-fab{opacity:0;pointer-events:none}
 @media (max-width:760px){.g6,.g7{display:none}}
 .pimg.photo{padding:0;background:#efe9df}
 .pimg.photo img{object-fit:cover;filter:none}
+/* one shared background for every product card (Dec 2026) */
+.pimg,.pimg.photo{background:#f1ede5}
+.hero .fl.f8{width:clamp(110px,10.4vw,160px);right:2%;top:43%}
