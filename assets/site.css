@@ -405,3 +405,20 @@ body.chat-on .chat-fab{opacity:0;pointer-events:none}
 /* kit images: keep tall items (bottles) in proportion */
 .kimg img{width:auto!important;height:auto;max-width:46%;max-height:74%}
 .hero .fl.f4{width:clamp(70px,7.6vw,118px)}
+/* ===== hero set from team cut-outs (Dec 2026) ===== */
+.hero .fl.f1{width:clamp(110px,11vw,170px);left:4%;top:10%}
+.hero .fl.f2{width:clamp(84px,8.4vw,128px);right:5%;top:9%}
+.hero .fl.f3{width:clamp(80px,8vw,122px);left:7%;bottom:8%}
+.hero .fl.f4{width:clamp(96px,9.6vw,148px);right:4%;bottom:11%}
+.hero .fl.f8{width:clamp(96px,9.6vw,146px);right:2%;top:42%}
+.g1{width:clamp(70px,6.6vw,100px);left:18%;top:5%}
+.g2{width:clamp(44px,4vw,62px);right:20%;top:3%}
+.g3{width:clamp(76px,7.2vw,110px);left:1%;top:43%}
+.g4{width:clamp(76px,7vw,108px);left:21%;bottom:4%}
+.g5{width:clamp(96px,9vw,138px);right:21%;bottom:6%}
+.g6{width:clamp(80px,7.6vw,116px);left:13%;top:31%;--r:-4deg}
+.g7{width:clamp(96px,9vw,138px);right:13%;top:25%;--r:6deg}
+@media (max-width:960px){.g6,.g7{display:block}.g6{width:84px;left:10%;top:30%}.g7{width:96px;right:9%;top:24%}}
+@media (max-width:760px){.g6,.g7{display:none}}
+.pimg.photo{padding:0;background:#efe9df}
+.pimg.photo img{object-fit:cover;filter:none}
